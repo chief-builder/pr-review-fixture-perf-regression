@@ -10,10 +10,10 @@ export interface EnrichedItem extends Item {
 }
 
 export async function enrichItems(items: Item[]): Promise<EnrichedItem[]> {
-  const ids = items.map((i) => i.id);
-  const metadataById = await db.metadata.findManyByIds(ids);
-  return items.map((item) => ({
-    ...item,
-    metadata: metadataById[item.id] ?? {},
-  }));
+  const enriched: EnrichedItem[] = [];
+  for (const item of items) {
+    const metadata = await db.metadata.findOneById(item.id);
+    enriched.push({ ...item, metadata: metadata ?? {} });
+  }
+  return enriched;
 }
