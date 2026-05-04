@@ -1,0 +1,12 @@
+{
+  "name": "pr-review-fixture-perf-regression",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
